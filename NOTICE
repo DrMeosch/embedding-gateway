@@ -1,0 +1,12 @@
+Gemma is provided under and subject to the Gemma Terms of Use found at gemma.ai/resources/terms
+
+This applies to the EmbeddingGemma 300M model file in the published container images
+(/opt/models/embeddinggemma-300M-Q8_0.gguf), a GGUF conversion of google/embeddinggemma-300m, quantised to 8 bits by
+ggml-org and included here unchanged. A copy of the terms is in licenses/GEMMA_TERMS_OF_USE.md (in the image:
+/licenses).
+
+Use restrictions. Whoever downloads, runs or passes on an image or the model may use it only as Section 3.2 of the
+Gemma Terms of Use allows: not for the restricted uses of the Gemma Prohibited Use Policy
+(licenses/GEMMA_PROHIBITED_USE_POLICY.md) and not in violation of applicable laws and regulations. These
+restrictions are a condition of receiving the model from this project, and they must be passed on to every further
+recipient.

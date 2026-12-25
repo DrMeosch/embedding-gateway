@@ -1,0 +1,20 @@
+#!/bin/sh
+# Starts llama-server for one of the two models in the image: serve-model <model> [llama-server options...]
+set -eu
+
+# -c is shared by the -np 4 slots, so the longest text of one request is a quarter of it
+case ${1:-} in
+  embeddinggemma-300m) file=embeddinggemma-300M-Q8_0.gguf pooling=mean context=8192 ;;
+  granite-embedding-107m-multilingual) file=granite-embedding-107m-multilingual-Q8_0.gguf pooling=cls context=2048 ;;
+  *)
+    echo "serve-model: name the model to serve: embeddinggemma-300m or granite-embedding-107m-multilingual (got '${1:-}')" >&2
+    exit 64
+    ;;
+esac
+model=$1
+shift
+
+# --no-slots and --cache-ram 0: nothing of a request is kept or shown after it is answered
+exec /app/llama-server --offline --no-webui --no-slots --cache-ram 0 --embeddings \
+  --model "/opt/models/$file" --alias "$model" --pooling "$pooling" \
+  -c "$context" -np 4 -b 2048 -ub 2048 -t 2 "$@"
