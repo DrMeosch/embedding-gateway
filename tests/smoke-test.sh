@@ -63,8 +63,12 @@ done
 
 check() { # host model values longest-words too-long-words query-prefix passage-prefix
   local reference=
-  [[ ${WRITE_REFERENCE:-} == 1 ]] || reference=$(cat "$here/reference/$2.json")
-  docker exec -i -e REFERENCE="$reference" "$client" python3 - "$@" < "$here/client.py"
+  if [[ ${WRITE_REFERENCE:-} != 1 ]]; then
+    [[ -s $here/reference/$2.json ]] || fail "tests/reference/$2.json is missing or empty"
+    reference=$(cat "$here/reference/$2.json")
+  fi
+  docker exec -i -e WRITE_REFERENCE="${WRITE_REFERENCE:-}" -e REFERENCE="$reference" "$client" \
+    python3 - "$@" < "$here/client.py"
 }
 run() { # model arguments of check
   local out

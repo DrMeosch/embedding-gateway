@@ -65,10 +65,10 @@ else:
 embed([question])  # the server still answers afterwards
 
 fixed = embed(passages[:1] + [question])
-reference = os.environ["REFERENCE"]
-if reference:
+if os.environ["WRITE_REFERENCE"] == "1":
+    print("REFERENCE=" + json.dumps([[round(x, 6) for x in vector] for vector in fixed], separators=(",", ":")))
+else:
+    reference = os.environ["REFERENCE"]
     similarity = [cosine(a, b) for a, b in zip(fixed, json.loads(reference), strict=True)]
     print(f"{model}: similarity to the reference vectors " + " ".join(f"{s:.6f}" for s in similarity))
     assert min(similarity) > 0.999, "the vectors changed: stored vectors of this model would no longer match"
-else:
-    print("REFERENCE=" + json.dumps([[round(x, 6) for x in vector] for vector in fixed], separators=(",", ":")))
