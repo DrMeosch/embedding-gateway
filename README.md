@@ -129,14 +129,14 @@ change them, so both are pinned, and the smoke test compares the vectors of fixe
 [`tests/reference/`](tests/reference). An update that moves them fails the test, so it is neither published nor
 deployed.
 
+If such a change is wanted, write new reference vectors with `WRITE_REFERENCE=1 tests/smoke-test.sh <image>`, and
+compute every stored vector of that model again when the image is deployed.
+
 The two processor types do not compute exactly the same vectors, but they fit together: the reference vectors are from
 arm64, and the amd64 image has to match them within the same limit. With the 276 passages above and 40 questions, the
 same text had a similarity of at least 0.9995 (EmbeddingGemma) and 0.9999 (Granite) between arm64 and amd64. When half
 of the passages came from each, the best passage stayed the same for every question. So one index can hold vectors from
 both.
-
-If such a change is wanted, write new reference vectors with `WRITE_REFERENCE=1 tests/smoke-test.sh <image>`, and
-compute every stored vector of that model again when the image is deployed.
 
 ## Build and test
 
