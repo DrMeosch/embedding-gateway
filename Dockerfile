@@ -2,7 +2,8 @@
 #
 # Text embeddings: llama.cpp's llama-server with EmbeddingGemma 300M and Granite 107M multilingual, one container per
 # model (README "Run"). The model files are part of the image (checked against their SHA-256), so a container needs no
-# download and no volume. The workflow .github/workflows/image.yml builds, tests and publishes it for linux/arm64.
+# download and no volume. The workflow .github/workflows/image.yml builds, tests and publishes it for
+# linux/amd64 and linux/arm64.
 #
 # A new server or model file can change the vectors that callers have stored: tests/smoke-test.sh compares them with
 # tests/reference/ and fails when they moved.
