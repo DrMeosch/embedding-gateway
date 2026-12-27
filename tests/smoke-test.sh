@@ -33,6 +33,13 @@ status=0
 out=$(docker run --rm --network none "$image" 2>&1) || status=$?
 [[ $status == 64 && $out == *"name the model to serve"* ]] || fail "no model named: exit $status, $out"
 
+# llama-server loads the build of its CPU code that fits the processor. Without the plain x86-64 one the image would not
+# start on an older amd64 processor, which the test host's own would not show
+if [[ $(docker image inspect -f '{{.Architecture}}' "$image") == amd64 ]]; then
+  docker run --rm --network none --entrypoint test "$image" -f /app/libggml-cpu-x64.so ||
+    fail "no CPU build for every amd64 processor (libggml-cpu-x64.so)"
+fi
+
 docker network create --internal "$net" >/dev/null
 serve() { # container alias memory model
   docker run -d --name "$1" --network "$net" --network-alias "$2" \
